@@ -54,3 +54,6 @@ Each file maps to a decoded substream in a folder. Copy, LZMA1, and LZMA2 folder
 Opening data in a solid folder decodes that folder into an anonymous temporary file, validates its defined folder CRC, and reuses the result for consecutive file entries. Each returned data stream is bounded to its file and verifies any defined file CRC. The configured decoded limit applies to the total across folders. Close a data stream before advancing to another entry.
 
 Listing metadata does not validate file contents. Unsupported coder/filter chains and special-file entries fail explicitly. See the [7z format notes](SevenZip) for coverage and limits.
+
+
+The [full reference](Reference) contains the detailed material moved out of the source README.
