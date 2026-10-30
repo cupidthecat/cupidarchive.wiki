@@ -57,3 +57,5 @@ Listing metadata does not validate file contents. Unsupported coder/filter chain
 
 
 The [full reference](Reference) contains the detailed material moved out of the source README.
+
+- [Development](Development): build, test, format, and snapshot update workflow.
