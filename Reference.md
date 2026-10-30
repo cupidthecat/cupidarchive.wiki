@@ -632,3 +632,8 @@ TAR metadata parsing validates record lengths, numeric overflow, sparse ranges, 
 The ZIP metadata and descriptor layouts follow the [PKWARE ZIP specification](https://pkware.cachefly.net/webdocs/casestudies/APPNOTE.TXT). Regression coverage includes every conditional ZIP64 size/offset combination, ZIP64 end records, sparse input with a local-header offset beyond 4 GiB, local-header recovery, unsigned descriptors, descriptor-like payload bytes, and malformed metadata.
 
 Call `arc_format(reader)` to query the decoded container type. A ZIP inside gzip is reported as `ARC_FORMAT_ZIP`; a standalone compressed file is `ARC_FORMAT_COMPRESSED`. The query uses the detected data format rather than filename suffixes, and returns `ARC_FORMAT_UNKNOWN` for a null reader.
+
+
+### 7z file-table budgets
+
+Known file-table properties contain metadata for every entry. Their metadata budget scales with the file count, within the 64 MiB header cap; each decoded name still has its own `max_name` check. Unknown properties retain the unscaled `max_extra` limit. A 10,000-entry empty-file table is covered by the regressions.
